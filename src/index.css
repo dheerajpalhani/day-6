@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-luxury-black text-white font-luxury antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-charcoal/40 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  
+  .glass-card-gold {
+    @apply bg-charcoal/40 backdrop-blur-md border border-gold/20 rounded-2xl shadow-gold-glow;
+  }
+
+  .premium-input {
+    @apply bg-graphite/50 border border-white/10 rounded-lg px-4 py-2 focus:border-gold/50 focus:outline-none transition-all duration-300;
+  }
+
+  .gold-button {
+    @apply bg-gold text-luxury-black font-bold py-2 px-6 rounded-lg hover:bg-amber transition-all duration-300 shadow-gold-glow active:scale-95 relative overflow-hidden;
+  }
+
+  .gold-button::after {
+    content: '';
+    @apply absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[-25deg] transition-all duration-1000;
+  }
+
+  .gold-button:hover::after {
+    @apply left-[150%];
+  }
+
+  .silver-button {
+    @apply bg-graphite text-silver border border-silver/30 font-semibold py-2 px-6 rounded-lg hover:bg-white/10 transition-all duration-300 active:scale-95;
+  }
+}
+
+/* Luxury Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0.2) 50%, rgba(212, 175, 55, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-luxury-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-graphite rounded-full border-2 border-luxury-black;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-silver/30;
+}
+
+/* Recharts Customization */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+
+.recharts-tooltip-cursor {
+  fill: rgba(212, 175, 55, 0.05);
+}
